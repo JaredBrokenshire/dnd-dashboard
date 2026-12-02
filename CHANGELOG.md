@@ -16,6 +16,7 @@
 - Created docker compose stack structure
 - Initialised GORM DB interface
 - Created echo server with router
+- Created GitHub PR template
 
 > - **[Added]** — New features, files, endpoints, components, or dependencies introduced in this version
 > - **[Changed]** — Modifications to existing behaviour, UI, configuration, or structure that are not bug fixes
