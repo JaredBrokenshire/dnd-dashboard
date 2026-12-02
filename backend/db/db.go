@@ -2,6 +2,7 @@ package db
 
 import (
 	"dnd/db/migrations/process"
+	seeders "dnd/db/seeder"
 	"dnd/pkg/go-migrations/store"
 	"fmt"
 	"github.com/ShkrutDenis/go-migrations/engine/migrator"
@@ -36,6 +37,9 @@ func Init() (*gorm.DB, error) {
 
 	sqlxDB := sqlx.NewDb(db.DB(), driver)
 	runMigrations(sqlxDB, driver, process.List())
+
+	seeder := seeders.NewSeeder(db)
+	seeder.Seed()
 
 	return db, nil
 }
