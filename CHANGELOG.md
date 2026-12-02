@@ -3,6 +3,7 @@
 ### [Added]
 
 - Added backend JWT middleware
+- Created `users`, `roles` and `user_roles` tables in the database
 
 ## V0.0.1 - Project Initialisation
 
