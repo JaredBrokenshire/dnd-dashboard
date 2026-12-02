@@ -16,6 +16,7 @@
 - Added helper methods to base test file
 - Created mock auth service for tests
 - Seeded role and user information into the database on startup
+- Added @core library with vee-validate and feather icons
 
 ### [Fixed]
 
