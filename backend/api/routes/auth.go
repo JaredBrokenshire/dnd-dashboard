@@ -19,9 +19,9 @@ func authRoutes(s *api.Server) {
 	auth.POST("/login", authHandler.Login, middleware.RateLimiter(limiterStore))
 	auth.POST("/refresh", authHandler.Refresh, middleware.RateLimiter(limiterStore))
 
-	protected := auth.Group("")
-	protected.Use(mw.JWTAuth(os.Getenv("JWT_SECRET")))
+	protectedAuth := auth.Group("")
+	protectedAuth.Use(mw.JWTAuth(os.Getenv("JWT_SECRET")))
 
-	protected.GET("/me", authHandler.Me)
-	protected.POST("/logout", authHandler.Logout)
+	protectedAuth.GET("/me", authHandler.Me)
+	protectedAuth.POST("/logout", authHandler.Logout)
 }
