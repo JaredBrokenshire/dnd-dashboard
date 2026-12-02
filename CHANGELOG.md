@@ -13,6 +13,7 @@
 - Created test database in docker compose
 - Created test helpers for sending http requests
 - Created closer package
+- Added helper methods to base test file
 
 ### [Fixed]
 
