@@ -6,6 +6,7 @@
 - Created `users`, `roles` and `user_roles` tables in the database
 - Created role and user repositories
 - Created auth and user services
+- Created auth request objects
 
 ### [Fixed]
 
