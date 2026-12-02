@@ -7,6 +7,7 @@
 - Created role and user repositories
 - Created auth and user services
 - Created auth request objects
+- Created generic response wrapper
 
 ### [Fixed]
 
