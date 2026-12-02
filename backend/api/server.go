@@ -2,7 +2,7 @@ package api
 
 import (
 	database "dnd/db"
-	"dnd/db/migrations/repositories"
+	"dnd/db/repositories"
 	"dnd/services"
 	"github.com/jinzhu/gorm"
 	"github.com/labstack/echo/v4"

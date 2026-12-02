@@ -5,6 +5,10 @@
 - Added backend JWT middleware
 - Created `users`, `roles` and `user_roles` tables in the database
 
+### [Fixed]
+
+- Fixed location of repositories package
+
 ## V0.0.1 - Project Initialisation
 
 ### [Added]
