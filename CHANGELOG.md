@@ -8,6 +8,7 @@
 - Created auth and user services
 - Created auth request objects
 - Created generic response wrapper
+- Created auth, user and role response objects
 
 ### [Fixed]
 
