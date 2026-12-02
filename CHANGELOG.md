@@ -14,6 +14,7 @@
 - Created test helpers for sending http requests
 - Created closer package
 - Added helper methods to base test file
+- Created mock auth service for tests
 
 ### [Fixed]
 
