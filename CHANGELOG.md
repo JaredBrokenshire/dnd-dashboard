@@ -9,6 +9,7 @@
 - Created auth request objects
 - Created generic response wrapper
 - Created auth, user and role response objects
+- Created auth handler with register, login, refresh, me and logout endpoints
 
 ### [Fixed]
 

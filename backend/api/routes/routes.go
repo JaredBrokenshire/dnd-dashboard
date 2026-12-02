@@ -34,4 +34,6 @@ func RegisterRoutes(s *api.Server) {
 		},
 		AllowCredentials: true,
 	}))
+
+	authRoutes(s)
 }
