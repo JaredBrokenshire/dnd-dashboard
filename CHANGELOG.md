@@ -3,6 +3,7 @@
 ### [Added]
 
 - Created changelog
+- Added gitignore and dockerignore
 
 > - **[Added]** — New features, files, endpoints, components, or dependencies introduced in this version
 > - **[Changed]** — Modifications to existing behaviour, UI, configuration, or structure that are not bug fixes
