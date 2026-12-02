@@ -19,6 +19,7 @@
 - Added @core library with vee-validate and feather icons
 - Added current username to page header
 - Added auth service and store module
+- Added login and register views
 
 ### [Fixed]
 
