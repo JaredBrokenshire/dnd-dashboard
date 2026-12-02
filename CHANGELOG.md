@@ -17,6 +17,7 @@
 - Created mock auth service for tests
 - Seeded role and user information into the database on startup
 - Added @core library with vee-validate and feather icons
+- Added current username to page header
 
 ### [Fixed]
 
