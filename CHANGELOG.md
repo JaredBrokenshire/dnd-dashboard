@@ -8,6 +8,7 @@
 - Initialised Vue2 frontend with babel, eslint, tailwindcss, VueX store and Vue Router
 - Added home page and 404 error page with basic route protection
 - Created a server logging package
+- Created echo validation package
 
 > - **[Added]** — New features, files, endpoints, components, or dependencies introduced in this version
 > - **[Changed]** — Modifications to existing behaviour, UI, configuration, or structure that are not bug fixes
