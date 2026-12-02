@@ -4,6 +4,7 @@
 
 - Created changelog
 - Added gitignore and dockerignore
+- Added example env file
 
 > - **[Added]** — New features, files, endpoints, components, or dependencies introduced in this version
 > - **[Changed]** — Modifications to existing behaviour, UI, configuration, or structure that are not bug fixes
