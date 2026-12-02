@@ -20,6 +20,7 @@
 - Added current username to page header
 - Added auth service and store module
 - Added login and register views
+- Added frontend route protection
 
 ### [Fixed]
 
