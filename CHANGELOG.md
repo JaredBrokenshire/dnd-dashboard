@@ -4,6 +4,7 @@
 
 - Added backend JWT middleware
 - Created `users`, `roles` and `user_roles` tables in the database
+- Created role and user repositories
 
 ### [Fixed]
 
