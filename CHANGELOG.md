@@ -12,6 +12,7 @@
 - Created auth handler with register, login, refresh, me and logout endpoints
 - Created test database in docker compose
 - Created test helpers for sending http requests
+- Created closer package
 
 ### [Fixed]
 
