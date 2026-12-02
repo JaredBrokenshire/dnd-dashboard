@@ -1,0 +1,24 @@
+## V0.0.1 - Project Initialisation
+
+### [Added]
+
+- Created changelog
+- Added gitignore and dockerignore
+- Added example env file
+- Initialised Vue2 frontend with babel, eslint, tailwindcss, VueX store and Vue Router
+- Added home page and 404 error page with basic route protection
+- Created a server logging package
+- Created echo validation package
+- Created middleware logging package
+- Created GitHub CI Actions workflow
+- Created go migrations package
+- Initialised tests directory
+- Created docker compose stack structure
+- Initialised GORM DB interface
+- Created echo server with router
+- Created GitHub PR template
+
+> - **[Added]** — New features, files, endpoints, components, or dependencies introduced in this version
+> - **[Changed]** — Modifications to existing behaviour, UI, configuration, or structure that are not bug fixes
+> - **[Fixed]** — Bug fixes and corrections to unintended behaviour
+> - **[Removed]** — Features, files, endpoints, or dependencies that have been deleted
