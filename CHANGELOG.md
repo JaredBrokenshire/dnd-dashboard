@@ -1,3 +1,9 @@
+## V0.0.2 - Authentication
+
+### [Added]
+
+- Added backend JWT middleware
+
 ## V0.0.1 - Project Initialisation
 
 ### [Added]
