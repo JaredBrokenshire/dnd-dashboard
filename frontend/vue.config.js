@@ -6,5 +6,12 @@ module.exports = {
     host: 'dnd-dashboard.com',
     liveReload: true,
   },
+  configureWebpack: {
+    resolve: {
+      alias: {
+        '@core': path.resolve(__dirname, 'src/@core'),
+      }
+    },
+  },
   transpileDependencies: true,
 }
