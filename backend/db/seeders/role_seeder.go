@@ -21,7 +21,7 @@ func (s *Seeder) SetRoles() {
 	for _, role := range roles {
 		err := s.DB.Where("id = ?", role.ID).FirstOrCreate(&role).Error
 		if err != nil {
-			logging.Logger.LogWarn().Msg(fmt.Sprintf("Error creating role with id `%v` in seeder: %v", role.ID, s.DB.Error))
+			logging.Logger.LogWarn().Msg(fmt.Sprintf("Error creating role with id `%v` in seeders: %v", role.ID, s.DB.Error))
 		}
 	}
 }

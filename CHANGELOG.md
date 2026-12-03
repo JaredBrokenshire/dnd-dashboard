@@ -1,3 +1,15 @@
+## V0.0.4 - Class List
+
+### [Added]
+
+- Created classes table and GORM model
+- Created paginated class list endpoint
+- Created class and file response objects
+- Created class and file factories
+- Added seeded classes with logo and card background images
+- Added classes route link card to home page
+- Added classes list page with debounced search
+
 ## V0.0.3 - File Storage
 
 ### [Added]

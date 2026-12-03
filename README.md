@@ -227,7 +227,7 @@ backend/
 │   │   └── process/              # Migrations runner
 │   ├── models/                   # GORM models
 │   ├── repositories/             # Database access layer
-│   └── seeder/                   # Data seeders (called on start-up)
+│   └── seeders/                  # Data seeders (called on start-up)
 ├── docker/
 │   └── Dockerfile                # Alpine-based image with CompileDaemon for live reload
 ├── docs/                         # swaggo generate documentation

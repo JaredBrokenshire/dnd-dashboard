@@ -14,8 +14,9 @@ type Dependencies struct {
 	fileStore file_storage.Store
 
 	// Services
-	authService AuthServiceInterface
-	userService UserServiceInterface
+	authService  AuthServiceInterface
+	userService  UserServiceInterface
+	classService ClassServiceInterface
 }
 
 func NewDependencies(db *gorm.DB, repos *repositories.Repos) *Dependencies {
@@ -63,4 +64,16 @@ func (s *Dependencies) GetUserService() UserServiceInterface {
 
 func (s *Dependencies) SetUserService(userService UserServiceInterface) {
 	s.userService = userService
+}
+
+func (s *Dependencies) GetClassService() ClassServiceInterface {
+	if s.classService == nil {
+		s.classService = NewClassService(s.repos.Class)
+	}
+
+	return s.classService
+}
+
+func (s *Dependencies) SetClassService(classService ClassServiceInterface) {
+	s.classService = classService
 }
