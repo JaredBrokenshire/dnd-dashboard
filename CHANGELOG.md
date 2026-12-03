@@ -3,6 +3,7 @@
 ### [Added]
 
 - Created races, traits and race_traits tables with GORM models
+- Created paginated race list endpoint
 
 ## V0.0.4 - Class List
 
