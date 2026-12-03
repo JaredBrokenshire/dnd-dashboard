@@ -236,7 +236,7 @@ func TestReadFile(t *testing.T) {
 			Name:                 "Cannot read directory",
 			Path:                 "files",
 			ExpectedOutput:       nil,
-			ExpectedErrorMessage: "Incorrect function",
+			ExpectedErrorMessage: file_storage.ErrIsDirectory.Error(),
 		},
 	}
 

@@ -13,6 +13,7 @@ var (
 	ErrDirectoryNotEmpty = errors.New("directory is not empty")
 	ErrFileNotExist      = errors.New("file does not exist")
 	ErrPathNotExist      = errors.New("path does not exist")
+	ErrIsDirectory       = errors.New("path is a directory, not a file")
 )
 
 type FileContext interface {
@@ -60,6 +61,9 @@ func (s *LocalStorage) Get(c FileContext, path string) error {
 
 func (s *LocalStorage) ReadFile(path string) ([]byte, error) {
 	fullPath := filepath.Join(s.Storage, path)
+	if info, err := os.Stat(fullPath); err == nil && info.IsDir() {
+		return nil, ErrIsDirectory
+	}
 	res, err := os.ReadFile(fullPath)
 	if err != nil {
 		if os.IsNotExist(err) {
