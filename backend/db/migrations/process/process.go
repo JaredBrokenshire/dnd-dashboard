@@ -17,5 +17,8 @@ func List() []store.Migratable {
 		&list.CreateUserRolesTable{},
 		&list.CreateFilesTable{},
 		&list.CreateClassesTable{},
+		&list.CreateRacesTable{},
+		&list.CreateTraitsTable{},
+		&list.CreateRaceTraitsTable{},
 	}
 }

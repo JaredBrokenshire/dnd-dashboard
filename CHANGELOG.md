@@ -1,3 +1,9 @@
+## V0.0.5 - Race List
+
+### [Added]
+
+- Created races, traits and race_traits tables with GORM models
+
 ## V0.0.4 - Class List
 
 ### [Added]
