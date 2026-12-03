@@ -1,8 +1,8 @@
 package key
 
 import (
-	"dnd/pkg/go-migrations/builder/contract"
-	"dnd/pkg/go-migrations/config"
+	"dnd/pkg/go_migrations/builder/contract"
+	"dnd/pkg/go_migrations/config"
 	"fmt"
 	"github.com/jmoiron/sqlx"
 	"log"

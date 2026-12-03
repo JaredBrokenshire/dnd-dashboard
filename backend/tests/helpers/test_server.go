@@ -79,7 +79,7 @@ func NewTestServer(envFileLoc string) *TestServer {
 	conf.LoginRateLimit = 1000
 
 	// Set mock dependencies
-	ts.S.Dependencies = services.NewServices(db, repositories.NewRepos(db))
+	ts.S.Dependencies = services.NewDependencies(db, repositories.NewRepos(db))
 
 	ts.migrateDatabase()
 	ts.S.Echo.Validator = validation.NewCustomValidator(validator.New())

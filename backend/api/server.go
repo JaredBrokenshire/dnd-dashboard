@@ -13,7 +13,7 @@ type Server struct {
 	Echo         *echo.Echo
 	DB           *gorm.DB
 	Repos        *repositories.Repos
-	Dependencies *services.Services
+	Dependencies *services.Dependencies
 }
 
 func NewServer() *Server {
@@ -34,7 +34,7 @@ func NewServer() *Server {
 	}
 
 	s.Repos = repositories.NewRepos(s.DB)
-	s.Dependencies = services.NewServices(s.DB, s.Repos)
+	s.Dependencies = services.NewDependencies(s.DB, s.Repos)
 
 	return s
 }

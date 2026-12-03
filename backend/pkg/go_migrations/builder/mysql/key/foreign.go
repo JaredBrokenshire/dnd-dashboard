@@ -1,8 +1,8 @@
 package key
 
 import (
-	"dnd/pkg/go-migrations/builder/contract"
-	"dnd/pkg/go-migrations/builder/mysql/info"
+	"dnd/pkg/go_migrations/builder/contract"
+	"dnd/pkg/go_migrations/builder/mysql/info"
 	"fmt"
 )
 

@@ -2,8 +2,8 @@ package process
 
 import (
 	"dnd/db/migrations/list"
-	go_migrations "dnd/pkg/go-migrations"
-	"dnd/pkg/go-migrations/store"
+	"dnd/pkg/go_migrations"
+	"dnd/pkg/go_migrations/store"
 )
 
 func Run() {
@@ -15,5 +15,6 @@ func List() []store.Migratable {
 		&list.CreateUsersTable{},
 		&list.CreateRolesTable{},
 		&list.CreateUserRolesTable{},
+		&list.CreateFilesTable{},
 	}
 }

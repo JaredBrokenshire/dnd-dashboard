@@ -1,3 +1,18 @@
+## V0.0.3 - File Storage
+
+### [Added]
+
+- Added file storage interface with local implementation
+- Added file storage to dependencies
+- Created files table and model
+- Created file handler with get endpoint to return files from storage
+- Created mock file store for tests
+
+### [Changed]
+
+- Renamed services to dependencies
+- Renamed go migrations package (go-migrations -> go_migrations) for consistency
+
 ## V0.0.2 - Authentication
 
 ### [Added]
