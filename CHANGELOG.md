@@ -6,6 +6,7 @@
 - Added file storage to dependencies
 - Created files table and model
 - Created file handler with get endpoint to return files from storage
+- Created mock file store for tests
 
 ### [Changed]
 
