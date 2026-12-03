@@ -6,6 +6,7 @@
 - Created paginated class list endpoint
 - Created class and file response objects
 - Created class and file factories
+- Added seeded classes with logo and card background images
 
 ## V0.0.3 - File Storage
 
