@@ -40,7 +40,7 @@ func Init(fileStore file_storage.Store) (*gorm.DB, error) {
 	runMigrations(sqlxDB, driver, process.List())
 
 	seeder := seeders.NewSeeder(db, fileStore)
-	seeder.Seed()
+	seeder.Run()
 
 	return db, nil
 }

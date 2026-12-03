@@ -4,9 +4,22 @@ import (
 	"dnd/db/models"
 	"dnd/pkg/logging"
 	"fmt"
+	"github.com/jinzhu/gorm"
 )
 
-func (s *Seeder) SetClasses() {
+type ClassSeeder struct {
+	DB *gorm.DB
+}
+
+func NewClassSeeder(db *gorm.DB) *ClassSeeder {
+	return &ClassSeeder{DB: db}
+}
+
+func (s *ClassSeeder) GetName() string {
+	return "Classes"
+}
+
+func (s *ClassSeeder) Seed() {
 	classes := []models.Class{
 		{
 			ID:               1,

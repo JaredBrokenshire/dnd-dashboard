@@ -17,6 +17,7 @@ type Dependencies struct {
 	authService  AuthServiceInterface
 	userService  UserServiceInterface
 	classService ClassServiceInterface
+	raceService  RaceServiceInterface
 }
 
 func NewDependencies(db *gorm.DB, repos *repositories.Repos) *Dependencies {
@@ -76,4 +77,16 @@ func (s *Dependencies) GetClassService() ClassServiceInterface {
 
 func (s *Dependencies) SetClassService(classService ClassServiceInterface) {
 	s.classService = classService
+}
+
+func (s *Dependencies) GetRaceService() RaceServiceInterface {
+	if s.raceService == nil {
+		s.raceService = NewRaceService(s.repos.Race)
+	}
+
+	return s.raceService
+}
+
+func (s *Dependencies) SetRaceService(raceService RaceServiceInterface) {
+	s.raceService = raceService
 }

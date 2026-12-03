@@ -4,9 +4,22 @@ import (
 	"dnd/db/models"
 	"dnd/pkg/logging"
 	"fmt"
+	"github.com/jinzhu/gorm"
 )
 
-func (s *Seeder) SetRoles() {
+type RoleSeeder struct {
+	DB *gorm.DB
+}
+
+func NewRoleSeeder(db *gorm.DB) *RoleSeeder {
+	return &RoleSeeder{DB: db}
+}
+
+func (s *RoleSeeder) GetName() string {
+	return "Roles"
+}
+
+func (s *RoleSeeder) Seed() {
 	roles := []models.Role{
 		{
 			ID:   1,

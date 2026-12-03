@@ -3,20 +3,36 @@ package seeders
 import (
 	"bytes"
 	"dnd/db/models"
+	"dnd/pkg/file_storage"
 	"dnd/pkg/logging"
 	"fmt"
+	"github.com/jinzhu/gorm"
 	"github.com/labstack/gommon/random"
 	"os"
 	"path/filepath"
 )
 
-// seedAssetsDir is resolved relative to the binary's working directory.
-// The LocalStorage path resolver uses the same "../" walk, so both converge
-// on the same root regardless of whether the app is run from backend/ or
-// backend/cmd/api/.
-const classCardBackgroundSeedDir = "db/seeders/assets/classes/card-backgrounds"
+const ClassCardBackgroundSeedDir = "db/seeders/assets/classes/card-backgrounds"
 
-func (s *Seeder) SetClassCardBackgrounds() {
+type ClassCardBackgroundSeeder struct {
+	directory string
+	DB        *gorm.DB
+	FileStore file_storage.Store
+}
+
+func NewClassCardBackgroundSeeder(db *gorm.DB, fileStore file_storage.Store) *ClassCardBackgroundSeeder {
+	return &ClassCardBackgroundSeeder{
+		directory: ClassCardBackgroundSeedDir,
+		DB:        db,
+		FileStore: fileStore,
+	}
+}
+
+func (s *ClassCardBackgroundSeeder) GetName() string {
+	return "Class Card Backgrounds"
+}
+
+func (s *ClassCardBackgroundSeeder) Seed() {
 	if s.FileStore == nil {
 		logging.Logger.LogWarn().Msg("seeders: skipping SetClassCardBackgrounds — no file store configured")
 		return
@@ -29,9 +45,9 @@ func (s *Seeder) SetClassCardBackgrounds() {
 	}
 
 	// Resolve the seed asset directory, walking up from cwd if needed.
-	assetDir := resolveDir(classCardBackgroundSeedDir)
+	assetDir := resolveDir(s.directory)
 	if assetDir == "" {
-		logging.Logger.LogWarn().Msg(fmt.Sprintf("Seeder: error finding asset dir %q - skipping", classCardBackgroundSeedDir))
+		logging.Logger.LogWarn().Msg(fmt.Sprintf("Seeder: error finding asset dir %q - skipping", s.directory))
 		return
 	}
 

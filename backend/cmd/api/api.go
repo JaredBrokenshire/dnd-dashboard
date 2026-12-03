@@ -11,7 +11,7 @@ import (
 )
 
 // @title D&D Dashboard
-// @version 0.0.4
+// @version 0.0.5
 // @description A Dungeons & Dragons information management dashboard
 
 // @contact.name Jared Brokenshire

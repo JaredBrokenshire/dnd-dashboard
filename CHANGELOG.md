@@ -1,3 +1,22 @@
+## V0.0.5 - Race List
+
+### [Added]
+
+- Created races, traits and race_traits tables with GORM models
+- Created paginated race list endpoint
+- Created race and traits response objects
+- Created race and traits factories
+- Added paginated races list view with debounced search
+- Added races page link card to home page
+
+### [Changed]
+
+- Updated seeder format to run on a list of interfaces
+
+### [Fixed]
+
+- Fixed image positioning in frontend layout
+
 ## V0.0.4 - Class List
 
 ### [Added]
@@ -9,6 +28,7 @@
 - Added seeded classes with logo and card background images
 - Added classes route link card to home page
 - Added classes list page with debounced search
+- Added seeded races, traits and race card background images
 
 ## V0.0.3 - File Storage
 
