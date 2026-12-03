@@ -3,7 +3,7 @@
 
     <img
       alt=""
-      class="absolute h-full w-screen z-0 object-cover"
+      class="fixed h-full w-screen z-0 object-cover"
       src="@/assets/images/pages/background.jpg"
     >
 

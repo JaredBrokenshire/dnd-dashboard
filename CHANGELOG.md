@@ -7,6 +7,14 @@
 - Created race and traits response objects
 - Created race and traits factories
 
+### [Changed]
+
+- Updated seeder format to run on a list of interfaces
+
+### [Fixed]
+
+- Fixed image positioning in frontend layout
+
 ## V0.0.4 - Class List
 
 ### [Added]
@@ -19,10 +27,6 @@
 - Added classes route link card to home page
 - Added classes list page with debounced search
 - Added seeded races, traits and race card background images
-
-### [Changed]
-
-- Updated seeder format to run on a list of interfaces
 
 ## V0.0.3 - File Storage
 
