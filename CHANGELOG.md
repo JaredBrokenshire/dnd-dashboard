@@ -1,3 +1,31 @@
+## V0.0.2 - Authentication
+
+### [Added]
+
+- Added backend JWT middleware
+- Created `users`, `roles` and `user_roles` tables in the database
+- Created role and user repositories
+- Created auth and user services
+- Created auth request objects
+- Created generic response wrapper
+- Created auth, user and role response objects
+- Created auth handler with register, login, refresh, me and logout endpoints
+- Created test database in docker compose
+- Created test helpers for sending http requests
+- Created closer package
+- Added helper methods to base test file
+- Created mock auth service for tests
+- Seeded role and user information into the database on startup
+- Added @core library with vee-validate and feather icons
+- Added current username to page header
+- Added auth service and store module
+- Added login and register views
+- Added frontend route protection
+
+### [Fixed]
+
+- Fixed location of repositories package
+
 ## V0.0.1 - Project Initialisation
 
 ### [Added]

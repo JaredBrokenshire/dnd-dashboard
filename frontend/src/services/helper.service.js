@@ -1,5 +1,3 @@
-import axios from "@axios"
-
 class HelperService {
     // Axios Instance
     axiosIns = null
@@ -64,14 +62,8 @@ class HelperService {
       })
       return customMessage;
     }
-
-    /**
-     * Return the API URL
-     * */
-    getApiUrl() {
-      return this.axiosIns.defaults.baseURL
-    }
 }
 
-const helperService = new HelperService(axios)
+const helperService = new HelperService()
+
 export default helperService
