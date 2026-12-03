@@ -5,6 +5,7 @@
 - Added file storage interface with local implementation
 - Added file storage to dependencies
 - Created files table and model
+- Created file handler with get endpoint to return files from storage
 
 ### [Changed]
 
