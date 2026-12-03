@@ -2,6 +2,7 @@ import Vue from 'vue'
 import store from "@/store";
 import VueRouter from 'vue-router'
 import authRoutes from '@/router/routes/auth'
+import raceRoutes from '@/router/routes/race'
 import classRoutes from '@/router/routes/class'
 import AuthService from "@/services/auth.service";
 
@@ -22,6 +23,7 @@ const router = new VueRouter({
     },
     ...authRoutes,
     ...classRoutes,
+    ...raceRoutes,
     {
       path: '/404',
       name: 'error-404',

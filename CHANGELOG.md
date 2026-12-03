@@ -6,6 +6,7 @@
 - Created paginated race list endpoint
 - Created race and traits response objects
 - Created race and traits factories
+- Added paginated races list view with debounced search
 
 ### [Changed]
 
