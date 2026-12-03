@@ -1,7 +1,7 @@
 package list
 
 import (
-	"dnd/pkg/go-migrations/builder"
+	"dnd/pkg/go_migrations/builder"
 	"github.com/jmoiron/sqlx"
 )
 

@@ -3,7 +3,7 @@ package db
 import (
 	"dnd/db/migrations/process"
 	seeders "dnd/db/seeder"
-	"dnd/pkg/go-migrations/store"
+	"dnd/pkg/go_migrations/store"
 	"fmt"
 	"github.com/ShkrutDenis/go-migrations/engine/migrator"
 	_ "github.com/go-sql-driver/mysql"

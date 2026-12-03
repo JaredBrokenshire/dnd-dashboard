@@ -1,10 +1,10 @@
 package go_migrations
 
 import (
-	"dnd/pkg/go-migrations/config"
-	"dnd/pkg/go-migrations/db"
-	"dnd/pkg/go-migrations/model"
-	"dnd/pkg/go-migrations/store"
+	"dnd/pkg/go_migrations/config"
+	"dnd/pkg/go_migrations/db"
+	"dnd/pkg/go_migrations/model"
+	"dnd/pkg/go_migrations/store"
 	"flag"
 	"github.com/jmoiron/sqlx"
 	"github.com/joho/godotenv"

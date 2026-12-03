@@ -1,11 +1,11 @@
 package table
 
 import (
-	"dnd/pkg/go-migrations/builder/contract"
-	"dnd/pkg/go-migrations/builder/mysql/column"
-	"dnd/pkg/go-migrations/builder/mysql/info"
-	"dnd/pkg/go-migrations/builder/mysql/key"
-	"dnd/pkg/go-migrations/config"
+	"dnd/pkg/go_migrations/builder/contract"
+	"dnd/pkg/go_migrations/builder/mysql/column"
+	"dnd/pkg/go_migrations/builder/mysql/info"
+	"dnd/pkg/go_migrations/builder/mysql/key"
+	"dnd/pkg/go_migrations/config"
 	"fmt"
 	"github.com/jmoiron/sqlx"
 	"log"

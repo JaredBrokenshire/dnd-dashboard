@@ -11,6 +11,7 @@
 ### [Changed]
 
 - Renamed services to dependencies
+- Renamed go migrations package (go-migrations -> go_migrations) for consistency
 
 ## V0.0.2 - Authentication
 

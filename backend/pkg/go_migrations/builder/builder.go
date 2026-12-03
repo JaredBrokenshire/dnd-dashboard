@@ -1,8 +1,8 @@
 package builder
 
 import (
-	"dnd/pkg/go-migrations/builder/contract"
-	mysql "dnd/pkg/go-migrations/builder/mysql/table"
+	"dnd/pkg/go_migrations/builder/contract"
+	mysql "dnd/pkg/go_migrations/builder/mysql/table"
 	"github.com/jmoiron/sqlx"
 	"os"
 )
