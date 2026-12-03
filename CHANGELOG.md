@@ -3,6 +3,7 @@
 ### [Added]
 
 - Created classes table and GORM model
+- Created paginated class list endpoint
 
 ## V0.0.3 - File Storage
 
