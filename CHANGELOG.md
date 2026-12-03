@@ -7,6 +7,7 @@
 - Created race and traits response objects
 - Created race and traits factories
 - Added paginated races list view with debounced search
+- Added races page link card to home page
 
 ### [Changed]
 

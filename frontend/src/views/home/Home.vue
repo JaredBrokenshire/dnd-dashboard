@@ -15,6 +15,7 @@
 
 <script>
   import HomeCard from "@/views/home/sections/HomeCard.vue";
+  import RacesImage from "@/assets/images/pages/home/races.png"
   import ClassesImage from "@/assets/images/pages/home/classes.png"
 
   export default {
@@ -28,6 +29,12 @@
             bodyText: "Choose from a wide range of classes, each provides a character’s most exciting capabilities",
             route: "/classes",
             imagePath: ClassesImage,
+          },
+          {
+            title: "Races",
+            bodyText: "Become a member of a fantastical species, and use their unique abilities",
+            route: "/races",
+            imagePath: RacesImage,
           },
         ]
       }
