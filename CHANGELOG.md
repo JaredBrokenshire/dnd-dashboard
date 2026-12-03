@@ -4,6 +4,10 @@
 
 - Added file storage interface with local implementation
 
+### [Changed]
+
+- Renamed services to dependencies
+
 ## V0.0.2 - Authentication
 
 ### [Added]
