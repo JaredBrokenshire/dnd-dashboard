@@ -18,6 +18,7 @@
 - Added seeded classes with logo and card background images
 - Added classes route link card to home page
 - Added classes list page with debounced search
+- Added seeded races, traits and race card background images
 
 ## V0.0.3 - File Storage
 
