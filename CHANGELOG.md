@@ -7,6 +7,7 @@
 - Created class and file response objects
 - Created class and file factories
 - Added seeded classes with logo and card background images
+- Added classes route link card to home page
 
 ## V0.0.3 - File Storage
 
