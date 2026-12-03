@@ -5,6 +5,7 @@
 - Created classes table and GORM model
 - Created paginated class list endpoint
 - Created class and file response objects
+- Created class and file factories
 
 ## V0.0.3 - File Storage
 
