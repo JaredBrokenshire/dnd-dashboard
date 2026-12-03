@@ -6,7 +6,7 @@ import (
 	"github.com/jinzhu/gorm"
 )
 
-type Services struct {
+type Dependencies struct {
 	db    *gorm.DB
 	repos *repositories.Repos
 
@@ -18,18 +18,18 @@ type Services struct {
 	userService UserServiceInterface
 }
 
-func NewServices(db *gorm.DB, repos *repositories.Repos) *Services {
-	return &Services{
+func NewDependencies(db *gorm.DB, repos *repositories.Repos) *Dependencies {
+	return &Dependencies{
 		db:    db,
 		repos: repos,
 	}
 }
 
-func (s *Services) GetDB() *gorm.DB {
+func (s *Dependencies) GetDB() *gorm.DB {
 	return s.db
 }
 
-func (s *Services) GetFileStore() file_storage.Store {
+func (s *Dependencies) GetFileStore() file_storage.Store {
 	if s.fileStore == nil {
 		s.fileStore = file_storage.NewLocalStorage("assets/files")
 	}
@@ -37,11 +37,11 @@ func (s *Services) GetFileStore() file_storage.Store {
 	return s.fileStore
 }
 
-func (s *Services) SetFileStore(fileStore file_storage.Store) {
+func (s *Dependencies) SetFileStore(fileStore file_storage.Store) {
 	s.fileStore = fileStore
 }
 
-func (s *Services) GetAuthService() AuthServiceInterface {
+func (s *Dependencies) GetAuthService() AuthServiceInterface {
 	if s.authService == nil {
 		s.authService = NewAuthService(s.db, s.repos.User, s.repos.Role)
 	}
@@ -49,11 +49,11 @@ func (s *Services) GetAuthService() AuthServiceInterface {
 	return s.authService
 }
 
-func (s *Services) SetAuthService(authService AuthServiceInterface) {
+func (s *Dependencies) SetAuthService(authService AuthServiceInterface) {
 	s.authService = authService
 }
 
-func (s *Services) GetUserService() UserServiceInterface {
+func (s *Dependencies) GetUserService() UserServiceInterface {
 	if s.userService == nil {
 		s.userService = NewUserService(s.repos.User)
 	}
@@ -61,6 +61,6 @@ func (s *Services) GetUserService() UserServiceInterface {
 	return s.userService
 }
 
-func (s *Services) SetUserService(userService UserServiceInterface) {
+func (s *Dependencies) SetUserService(userService UserServiceInterface) {
 	s.userService = userService
 }

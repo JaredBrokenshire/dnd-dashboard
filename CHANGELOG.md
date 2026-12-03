@@ -3,6 +3,7 @@
 ### [Added]
 
 - Added file storage interface with local implementation
+- Added file storage to dependencies
 
 ### [Changed]
 
