@@ -3,6 +3,7 @@ package dependency_tests
 import (
 	"bytes"
 	"dnd/pkg/file_storage"
+	"errors"
 	"fmt"
 	"github.com/stretchr/testify/assert"
 	"os"
@@ -35,8 +36,6 @@ func TestGet(t *testing.T) {
 
 	err := localStorage.Get(fileContext, "test.jpg")
 	assert.NoError(t, err, "Unexpected error when finding file")
-
-	fmt.Println("Success")
 }
 
 func TestGetFileNotExist(t *testing.T) {
@@ -45,8 +44,6 @@ func TestGetFileNotExist(t *testing.T) {
 
 	err := localStorage.Get(fileContext, "/does-not-exist.jpg")
 	assert.Error(t, err, "Expected error to be thrown for file that does not exist")
-
-	fmt.Println("Success")
 }
 
 func TestGetFileFolderNotExist(t *testing.T) {
@@ -55,8 +52,6 @@ func TestGetFileFolderNotExist(t *testing.T) {
 
 	err := localStorage.Get(fileContext, "/folder-dont-exist/does-not-exist.jpg")
 	assert.Error(t, err, "Expected error to be thrown for file that does not exist")
-
-	fmt.Println("Success")
 }
 
 func TestSave(t *testing.T) {
@@ -120,8 +115,7 @@ func TestSaveDirectoryNotExist(t *testing.T) {
 
 	// Confirm directory does not already exist
 	_, err := os.Stat(dir)
-	assert.Error(t, err, "Expected an error")
-	assert.Contains(t, err.Error(), "The system cannot find the file specified")
+	assert.True(t, os.IsNotExist(err), "Expected a not-exist error")
 
 	// Save file to directory
 	src, err := os.OpenFile("../../assets/test.jpg", os.O_RDWR, 0755)
@@ -176,8 +170,7 @@ func TestDelete(t *testing.T) {
 	assert.NoError(t, err, "Unexpected error when deleting the file")
 	// Check file no longer exists
 	_, err = os.Stat(localStorage.Storage + "delete-test.txt")
-	assert.Error(t, err, "Expected an error")
-	assert.Contains(t, err.Error(), "The system cannot find the file specified")
+	assert.True(t, os.IsNotExist(err), "Expected a not-exist error")
 }
 
 func TestDeleteFileNotExist(t *testing.T) {
@@ -185,7 +178,7 @@ func TestDeleteFileNotExist(t *testing.T) {
 
 	err := localStorage.Delete("does-not-exist.txt")
 	assert.Error(t, err, "Expected an error")
-	assert.Contains(t, err.Error(), "The system cannot find the file specified")
+	assert.Contains(t, err.Error(), file_storage.ErrFileNotExist.Error())
 }
 
 func TestDeleteFileFolderNotExist(t *testing.T) {
@@ -193,7 +186,7 @@ func TestDeleteFileFolderNotExist(t *testing.T) {
 
 	err := localStorage.Delete("no-folder/does-not-exist.txt")
 	assert.Error(t, err, "Expected an error")
-	assert.Contains(t, err.Error(), "The system cannot find the path specified")
+	assert.True(t, errors.Is(err, file_storage.ErrPathNotExist), "Expected path-not-exist error")
 }
 
 func TestDeleteDirectory(t *testing.T) {
@@ -205,7 +198,7 @@ func TestDeleteDirectory(t *testing.T) {
 	// Attempt to delete whole directory
 	err := localStorage.Delete("test-directory/")
 	assert.Error(t, err, "Expected an error")
-	assert.Contains(t, err.Error(), "directory is not empty")
+	assert.True(t, errors.Is(err, file_storage.ErrDirectoryNotEmpty), "Expected directory-not-empty error")
 
 	// Check file still exists
 	_, err = os.Stat(localStorage.Storage + "test-directory/test.txt")
@@ -231,7 +224,13 @@ func TestReadFile(t *testing.T) {
 			Name:                 "Cannot read file that does not exist",
 			Path:                 "does-not-exist.txt",
 			ExpectedOutput:       nil,
-			ExpectedErrorMessage: "The system cannot find the file specified",
+			ExpectedErrorMessage: file_storage.ErrFileNotExist.Error(),
+		},
+		{
+			Name:                 "Cannot read file in path that does not exist",
+			Path:                 "no-folder/does-not-exist.txt",
+			ExpectedOutput:       nil,
+			ExpectedErrorMessage: file_storage.ErrPathNotExist.Error(),
 		},
 		{
 			Name:                 "Cannot read directory",

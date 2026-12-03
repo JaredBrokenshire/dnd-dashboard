@@ -1,11 +1,18 @@
 package file_storage
 
 import (
+	"errors"
 	"io"
 	"log"
 	"os"
 	"path/filepath"
 	"strings"
+)
+
+var (
+	ErrDirectoryNotEmpty = errors.New("directory is not empty")
+	ErrFileNotExist      = errors.New("file does not exist")
+	ErrPathNotExist      = errors.New("path does not exist")
 )
 
 type FileContext interface {
@@ -55,6 +62,12 @@ func (s *LocalStorage) ReadFile(path string) ([]byte, error) {
 	fullPath := filepath.Join(s.Storage, path)
 	res, err := os.ReadFile(fullPath)
 	if err != nil {
+		if os.IsNotExist(err) {
+			if _, statErr := os.Stat(filepath.Dir(fullPath)); os.IsNotExist(statErr) {
+				return nil, ErrPathNotExist
+			}
+			return nil, ErrFileNotExist
+		}
 		return nil, err
 	}
 	return res, nil
@@ -72,7 +85,7 @@ func (s *LocalStorage) Save(path string, file io.Reader, filename string) error 
 	dst, err := os.Create(filepath.Join(uploadPath, filename))
 	if err != nil {
 		log.Printf("Error creating file: %v", err)
-		return err
+		return ErrFileNotExist
 	}
 	defer dst.Close()
 
@@ -86,7 +99,22 @@ func (s *LocalStorage) Save(path string, file io.Reader, filename string) error 
 
 func (s *LocalStorage) Delete(path string) error {
 	err := os.Remove(filepath.Join(s.Storage, path))
-	return err
+	if err != nil {
+		// os.Remove on a non-empty directory produces different messages across
+		// operating systems. Normalise to a single sentinel so callers and tests
+		// are OS-independent.
+		if info, statErr := os.Stat(filepath.Join(s.Storage, path)); statErr == nil && info.IsDir() {
+			return ErrDirectoryNotEmpty
+		}
+		if os.IsNotExist(err) {
+			if _, statErr := os.Stat(filepath.Dir(filepath.Join(s.Storage, path))); os.IsNotExist(statErr) {
+				return ErrPathNotExist
+			}
+			return ErrFileNotExist
+		}
+		return err
+	}
+	return nil
 }
 
 func (s *LocalStorage) DeleteDir(path string) error {
