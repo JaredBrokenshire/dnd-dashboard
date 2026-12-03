@@ -8,6 +8,11 @@ import (
 	"path/filepath"
 )
 
+type SeedCaller interface {
+	GetName() string
+	Seed()
+}
+
 type Seeder struct {
 	DB        *gorm.DB
 	FileStore file_storage.Store
@@ -20,25 +25,28 @@ func NewSeeder(db *gorm.DB, fileStore file_storage.Store) *Seeder {
 	}
 }
 
-func (s *Seeder) Seed() {
-	fmt.Println("Seeding roles")
-	s.SetRoles()
-	fmt.Println("Seeded roles")
+func (s *Seeder) List() []SeedCaller {
+	return []SeedCaller{
+		// Auth
+		NewRoleSeeder(s.DB),
+		NewUserSeeder(s.DB),
+		// Classes
+		NewClassSeeder(s.DB),
+		NewClassLogoSeeder(s.DB, s.FileStore),
+		NewClassCardBackgroundSeeder(s.DB, s.FileStore),
+		// Races
+		NewTraitSeeder(s.DB),
+		NewRaceSeeder(s.DB),
+		NewRaceCardBackgroundSeeder(s.DB, s.FileStore),
+	}
+}
 
-	fmt.Println("Seeding users")
-	s.SetUsers()
-	fmt.Println("Seeded users")
-
-	// Classes
-	fmt.Println("Seeding classes")
-	s.SetClasses()
-	fmt.Println("Seeded classes")
-	fmt.Println("Seeding class logos")
-	s.SetClassLogos()
-	fmt.Println("Seeded class logos")
-	fmt.Println("Seeding class card backgrounds")
-	s.SetClassCardBackgrounds()
-	fmt.Println("Seeded class card backgrounds")
+func (s *Seeder) Run() {
+	for _, seeder := range s.List() {
+		fmt.Printf("Seeding %s...\n", seeder.GetName())
+		seeder.Seed()
+		fmt.Printf("Seeded %s\n", seeder.GetName())
+	}
 }
 
 // resolveDir returns the first path (trying cwd, then ../cwd, then ../../cwd)

@@ -4,12 +4,25 @@ import (
 	"dnd/db/models"
 	"dnd/pkg/logging"
 	"fmt"
+	"github.com/jinzhu/gorm"
 	"golang.org/x/crypto/bcrypt"
 	"log"
 	"os"
 )
 
-func (s *Seeder) SetUsers() {
+type UserSeeder struct {
+	DB *gorm.DB
+}
+
+func NewUserSeeder(db *gorm.DB) *UserSeeder {
+	return &UserSeeder{DB: db}
+}
+
+func (s *UserSeeder) GetName() string {
+	return "Users"
+}
+
+func (s *UserSeeder) Seed() {
 	// Look up roles seeded by SetRoles so we associate by existing record
 	// rather than letting GORM try to insert them again.
 	var adminRole, userRole models.Role

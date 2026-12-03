@@ -3,16 +3,36 @@ package seeders
 import (
 	"bytes"
 	"dnd/db/models"
+	"dnd/pkg/file_storage"
 	"dnd/pkg/logging"
 	"fmt"
+	"github.com/jinzhu/gorm"
 	"github.com/labstack/gommon/random"
 	"os"
 	"path/filepath"
 )
 
-const classLogoSeedDir = "db/seeders/assets/classes/logos"
+const ClassLogoSeedDir = "db/seeders/assets/classes/logos"
 
-func (s *Seeder) SetClassLogos() {
+type ClassLogoSeeder struct {
+	directory string
+	DB        *gorm.DB
+	FileStore file_storage.Store
+}
+
+func NewClassLogoSeeder(db *gorm.DB, fileStore file_storage.Store) *ClassLogoSeeder {
+	return &ClassLogoSeeder{
+		directory: ClassLogoSeedDir,
+		DB:        db,
+		FileStore: fileStore,
+	}
+}
+
+func (s *ClassLogoSeeder) GetName() string {
+	return "Class Logos"
+}
+
+func (s *ClassLogoSeeder) Seed() {
 	if s.FileStore == nil {
 		logging.Logger.LogWarn().Msg("seeders: skipping SetClassLogos — no file store configured")
 		return
@@ -25,9 +45,9 @@ func (s *Seeder) SetClassLogos() {
 	}
 
 	// Resolve the seed asset directory, walking up from cwd if needed.
-	assetDir := resolveDir(classLogoSeedDir)
+	assetDir := resolveDir(s.directory)
 	if assetDir == "" {
-		logging.Logger.LogWarn().Msg(fmt.Sprintf("Seeder: error finding asset dir %q - skipping", classLogoSeedDir))
+		logging.Logger.LogWarn().Msg(fmt.Sprintf("Seeder: error finding asset dir %q - skipping", s.directory))
 		return
 	}
 
